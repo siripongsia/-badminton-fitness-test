@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบทดสอบสมรรถภาพแบดมินตัน</title>
+    <style>
+        body { font-family: 'Sarabun', Tahoma, sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; }
+        label { font-weight: bold; margin-top: 10px; display: block; }
+        input { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #27ae60; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #2ecc71; }
+        .result { margin-top: 20px; padding: 15px; background-color: #e8f8f5; border-left: 5px solid #27ae60; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏸 Badminton Fitness Test</h2>
+    <p style="text-align: center; color: #7f8c8d;">ประเมินสมรรถภาพนักกีฬาเบื้องต้น</p>
+    
+    <label>ชื่อนักกีฬา:</label>
+    <input type="text" id="athleteName" placeholder="เช่น ด.ช. วิว กุลวุฒิ">
+
+    <label>น้ำหนัก (กิโลกรัม):</label>
+    <input type="number" id="weight" placeholder="เช่น 65">
+
+    <label>ส่วนสูง (เซนติเมตร):</label>
+    <input type="number" id="height" placeholder="เช่น 170">
+
+    <label>อัตราการเต้นหัวใจขณะพัก (Resting HR):</label>
+    <input type="number" id="restingHR" placeholder="เช่น 60">
+
+    <button onclick="calculateFitness()">ประเมินผล</button>
+
+    <div class="result" id="resultBox">
+        <h4 style="margin-top: 0;">📊 ผลการประเมิน: <span id="outName"></span></h4>
+        <p><b>ดัชนีมวลกาย (BMI):</b> <span id="outBMI"></span></p>
+        <p id="outAlert" style="color: #c0392b; font-weight: bold;"></p>
+    </div>
+</div>
+
+<script>
+    // สคริปต์จำลองการทำงานของ Python (ทำงานบนหน้าเว็บโดยตรง)
+    function calculateFitness() {
+        let name = document.getElementById("athleteName").value;
+        let w = parseFloat(document.getElementById("weight").value);
+        let h = parseFloat(document.getElementById("height").value);
+        let hr = parseInt(document.getElementById("restingHR").value);
+
+        if(!name || isNaN(w) || isNaN(h) || isNaN(hr)) {
+            alert("กรุณากรอกข้อมูลให้ครบถ้วนครับ!");
+            return;
+        }
+
+        // คำนวณ BMI
+        let heightM = h / 100;
+        let bmi = (w / (heightM * heightM)).toFixed(2);
+
+        // เช็ค Overtraining
+        let alertMsg = "✅ สถานะปกติ พร้อมฝึกซ้อม";
+        if (hr > 75) { // สมมติว่าเกิน 75 คือเริ่มมีภาวะล้าสะสม
+            alertMsg = "⚠️ แจ้งเตือน: อัตราการเต้นหัวใจสูงกว่าปกติ อาจมีภาวะเหนื่อยล้าสะสม (Overtraining)";
+        }
+
+        // แสดงผล
+        document.getElementById("outName").innerText = name;
+        document.getElementById("outBMI").innerText = bmi;
+        document.getElementById("outAlert").innerText = alertMsg;
+        document.getElementById("resultBox").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
